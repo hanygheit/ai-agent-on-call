@@ -28,6 +28,8 @@ It is the companion to the talk **[*Before You Put an AI Agent on Call: 20 Rules
 (DevOpsDays Cairo 2026) — **[▶ watch the live web deck](https://ai-agent-on-call.lovable.app/)** — and a **starter you can copy into any project** where humans
 and coding agents (Claude Code, Copilot, Codex, Cursor, Gemini CLI, Kiro…) work together.
 
+Listed in [Drawerrr’s Awesome AI Safety Projects](https://github.com/drawerrr-challenge/awesome-ai-safety-projects#shell-and-coding-agent-guards) under **Shell and coding-agent guards**.
+
 ---
 
 ## ⏱️ Your next 9 minutes
