@@ -214,11 +214,36 @@ Full mapping: **[docs/the-20-rules.md](docs/the-20-rules.md)**.
 
 ---
 
+## 📊 Measure command-guard coverage offline
+
+```bash
+node --experimental-strip-types --no-warnings --test test/prod-guard-coverage.test.ts
+```
+
+The test sends fixed sample events to the Claude Code production guard and never executes
+the commands in those events. It needs no credentials, services, or network. It runs
+as part of `npm test` and complements the original 46 hook tests.
+
+- **Interception:** a risky sample gets `deny` or `ask`. An approval prompt is not a hard block.
+- **Miss:** the guard has no opinion on a risky sample. Other hooks and permissions
+  still apply; this does not mean Claude Code allowed or ran it.
+- **Exact decision:** the result matches the expected `deny` or `ask`.
+- **Benign alert:** a low-risk sample gets `deny` or `ask`.
+
+Built-in policy checks fail the suite on an incorrect decision. Two fictional,
+unconfigured tool cases are reported separately to illustrate the limits of pattern
+matching. These rates describe this fixed fixture set, not real-world effectiveness
+or the full Claude Code permission stack.
+
 ## ⚠️ Honest limits: a seatbelt, not a sandbox
 
 Hooks pattern-match commands and paths for Claude Code sessions on this checkout. An agent
 can phrase a command the patterns don't catch, and agents running elsewhere (CI, cloud
-sessions, other tools) don't run these hooks. The real outer wall is always:
+sessions, other tools) don't run these hooks. The enforcement shipped here is Claude
+Code-only. For other agents, the templates are guidance, not enforced controls. In
+normal mode an unrecognized command gets no opinion from this hook; production
+write access should instead default to denied at a permission boundary the agent
+cannot modify. The real outer wall is always:
 
 1. **IAM / RBAC** — the agent's credentials physically cannot do the dangerous thing.
 2. **Short-lived, task-scoped tokens** — never a token the agent *found* in a file.
@@ -232,7 +257,7 @@ Use this repo to make the *safe path the default path*, then enforce the hard li
 ## 🧰 Requirements
 
 - `bash` (macOS default 3.2 works), `jq`, `git` — for the hooks and tests
-- Node.js ≥ 22.6 — only for the sample service (TypeScript runs natively, no build step)
+- Node.js ≥ 22.6 — for the sample service and the coverage test (TypeScript runs natively, no build step)
 - [Claude Code](https://code.claude.com/docs/en/overview) — to use the hooks, skill and subagent
 - Windows: use WSL or Git Bash
 - Optional: `shellcheck`, GitHub CLI (`gh`) for `protect-main.sh`
